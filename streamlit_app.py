@@ -21,7 +21,7 @@ my_dataframe = session.sql("""
     FROM SMOOTHIES.PUBLIC.FRUIT_OPTIONS
 """)
 
-st.dataframe(fruit_list, use_container_width=True)
+st.dataframe(data=my_dataframe, use_container_width=True)
 st.stop()
 
 ingredients_list = st.multiselect(
