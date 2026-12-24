@@ -17,16 +17,12 @@ session =cnx.session()
 #session = get_active_session()
 #my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
 my_dataframe = session.sql("""
-    SELECT FRUIT_NAME
+    SELECT FRUIT_NAME, SEARCH_ON
     FROM SMOOTHIES.PUBLIC.FRUIT_OPTIONS
 """)
 
-fruit_list = [
-    row["FRUIT_NAME"]
-    for row in my_dataframe.collect()
-]
-
 st.dataframe(fruit_list, use_container_width=True)
+st.stop()
 
 ingredients_list = st.multiselect(
     'Choose up to 5 ingredients:',
