@@ -21,12 +21,18 @@ my_dataframe = session.sql("""
     SELECT FRUIT_NAME
     FROM SMOOTHIES.PUBLIC.FRUIT_OPTIONS
 """)
-st.dataframe(data=my_dataframe, use_container_width=True)
 
-ingredients_list =st.multiselect(
-    'Choose up to 5 ingredients:'
-    ,my_dataframe
-    ,max_selections = 5
+fruit_list = [
+    row["FRUIT_NAME"]
+    for row in my_dataframe.collect()
+]
+
+st.dataframe(fruit_list, use_container_width=True)
+
+ingredients_list = st.multiselect(
+    'Choose up to 5 ingredients:',
+    fruit_list,
+    max_selections=5
 )
 
 if ingredients_list:
