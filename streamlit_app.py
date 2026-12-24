@@ -4,6 +4,9 @@ from snowflake.snowpark.functions import col
 #this import is added for api
 import requests  
 
+#this isto add pandas
+import pandas as pd
+
 # Write directly to the app
 st.title(":cup_with_straw: Customize Your Smoothie! :cup_with_straw:")
 st.write( "Choose the fruits you want in your custom Smoothie!"
@@ -21,7 +24,12 @@ my_dataframe = session.sql("""
     FROM SMOOTHIES.PUBLIC.FRUIT_OPTIONS
 """)
 
-st.dataframe(data=my_dataframe, use_container_width=True)
+# Convert Snowpark DataFrame to Pandas DataFrame
+pd_df = my_dataframe.to_pandas()
+
+# Display Pandas DataFrame
+st.dataframe(pd_df, use_container_width=True)
+# Temporarily stop execution
 st.stop()
 
 ingredients_list = st.multiselect(
